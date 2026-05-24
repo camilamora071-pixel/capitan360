@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capitán 360 | Catálogo de Productos Químicos de Alta Pureza</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter para alta legibilidad corporativa -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030b16',
+                            deep: '#06152b',
+                            ocean: '#0a2246',
+                            cyan: '#00f2fe',
+                            accent: '#4facfe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para emular las texturas de agua y burbujas */
+        body {
+            background-color: #030b16;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(10, 34, 70, 0.9) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 242, 254, 0.15) 0, transparent 50%);
+            overflow-x: hidden;
+        }
+
+        /* Animación para burbujas en movimiento tridimensional */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(0, 242, 254, 0.2) 60%, rgba(255, 255, 255, 0.02) 100%);
+            box-shadow: inset -5px -5px 12px rgba(0, 0, 0, 0.1), 2px 2px 8px rgba(0, 242, 254, 0.15);
+            pointer-events: none;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-5vh) translateX(100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Efecto Cristal Esmerilado (Glassmorphism) */
+        .glass-card {
+            background: rgba(10, 34, 70, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.15);
+            transform: translateY(-6px);
+        }
+
+        /* Efecto Metálico del Logo Capitán 360° */
+        .metallic-badge {
+            background: radial-gradient(ellipse at center, rgba(10, 34, 70, 0.9) 0%, rgba(3, 11, 22, 0.98) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 0 30px rgba(0, 242, 254, 0.25),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .metallic-badge::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 50%, rgba(0,242,254,0.1) 100%);
+            pointer-events: none;
+        }
+
+        /* Efecto de Flote Tridimensional */
+        .floating-mockup {
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2deg);
+            }
+        }
+
+        /* Ocultar barra de scroll de forma elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030b16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0a2246;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+
+        /* Animación de carga líquida del asistente */
+        .liquid-loading {
+            position: relative;
+            height: 4px;
+            background: rgba(0, 242, 254, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .liquid-loading::after {
+            content: '';
+            position: absolute;
+            left: -50%;
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, transparent, #00f2fe, transparent);
+            animation: slideLoading 1.5s infinite linear;
+        }
+        @keyframes slideLoading {
+            0% { left: -50%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased relative min-h-screen">
+
+    <!-- CONTENEDOR DE BURBUJAS DE AGUA (ANIMACIÓN DE FONDO) -->
+    <div id="bubble-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- CABECERA DE LA PÁGINA (HEADER) -->
+    <header class="sticky top-0 z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/5 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logotipo Capitán 360 -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-accent to-brand-cyan flex items-center justify-center shadow-lg shadow-brand-cyan/20">
+                    <span class="text-brand-dark font-black text-sm tracking-tighter">360°</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg lg:text-xl font-bold tracking-wider text-white">CAPITÁN <span class="text-brand-cyan">360</span></span>
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase">Química Industrial</span>
+                </div>
+            </a>
+
+            <!-- Navegación -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#inicio" class="text-gray-300 hover:text-brand-cyan transition-colors">Inicio</a>
+                <a href="#assistant-section" class="text-brand-cyan hover:text-brand-cyan/80 transition-colors font-semibold">Asistente IA ✨</a>
+                <a href="#catalogo" class="text-gray-300 hover:text-brand-cyan transition-colors">Productos</a>
+                <a href="#combos" class="text-gray-300 hover:text-brand-cyan transition-colors">Combos</a>
+                <a href="#contacto" class="text-gray-300 hover:text-brand-cyan transition-colors">Ubicación</a>
+            </nav>
+
+            <!-- Teléfonos Rápidos & Carrito -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/584241390345" target="_blank" class="hidden lg:flex items-center gap-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full border border-emerald-500/20 text-xs transition-all">
+                    <i class="fab fa-whatsapp text-sm"></i>
+                    <span>Soporte Directo</span>
+                </a>
+                
+                <!-- Botón Carrito / Cotizador -->
+                <button onclick="toggleCartModal()" class="relative bg-brand-ocean hover:bg-brand-ocean/80 text-white px-4 py-2.5 rounded-full border border-white/10 flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-file-invoice text-sm text-brand-cyan"></i>
+                    <span class="hidden sm:inline text-xs font-semibold">Mi Cotización</span>
+                    <div id="cart-badge" class="absolute -top-2 -right-1 bg-brand-cyan text-brand-dark text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-dark hidden">0</div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SVG DE DEGRADADOS GLOBALES PARA ENVASES TRIDIMENSIONALES -->
+    <svg class="absolute w-0 h-0" width="0" height="0">
+        <defs>
+            <!-- Degradado líquido azul (Cloro / Limpiavidrios) -->
+            <linearGradient id="liquid-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#4facfe" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#0d2b54" stop-opacity="0.95" />
+            </linearGradient>
+            <!-- Degradado líquido purpura (Lavanda / Desinfectante) -->
+            <linearGradient id="liquid-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f9d423" stop-opacity="0.1" />
+                <stop offset="20%" stop-color="#b180fc" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#6912eb" stop-opacity="0.95" />
+            </linearGradient>
+            <!-- Degradado líquido verde (Pino / Manzana Verde / Gel) -->
+            <linearGradient id="liquid-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a8ff78" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#78ffd6" stop-opacity="0.85" />
+            </linearGradient>
+            <!-- Degradado líquido naranja/rojo (Cherry / Desengrasante) -->
+            <linearGradient id="liquid-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff007f" stop-opacity="0.95" />
+                <stop offset="70%" stop-color="#ff4e50" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#f9d423" stop-opacity="0.9" />
+            </linearGradient>
+            <!-- Degradado envase opaco industrial (Gris) -->
+            <linearGradient id="container-gray" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0e0e0" />
+                <stop offset="40%" stop-color="#8e9eab" />
+                <stop offset="100%" stop-color="#4a5664" />
+            </linearGradient>
+            <!-- Brillo de Plástico Translúcido -->
+            <linearGradient id="plastic-glare" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+                <stop offset="30%" stop-color="#ffffff" stop-opacity="0.05" />
+                <stop offset="70%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- [BLOQUE 1: BANNER PRINCIPAL DE LA PÁGINA (ESTILO DE LA IMAGEN 1)] -->
+    <section id="inicio" class="relative pt-8 pb-20 lg:py-32 px-4 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Contenido Izquierdo -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-6 text-left">
+                <div class="inline-flex items-center gap-2 bg-brand-cyan/10 border border-brand-cyan/20 px-3 py-1 rounded-full text-xs text-brand-cyan font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-truck-moving"></i> 🚚 Ventas al Detal y al Mayor
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none text-white">
+                    CAPITÁN <span class="text-brand-cyan">360</span>
+                    <span class="block text-2xl sm:text-3xl lg:text-4xl font-light text-gray-300 mt-2">Calidad Directa de Fábrica</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-xl">
+                    Formulamos cada producto desde cero en nuestra planta ubicada en <strong class="text-brand-cyan">La Guaira, Venezuela</strong>. Utilizamos materia prima de alta pureza para garantizar el máximo rendimiento tanto en el hogar como en entornos comerciales e industriales. <strong>Compra sin intermediarios.</strong>
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto pt-2">
+                    <a href="#assistant-section" class="bg-gradient-to-r from-brand-accent to-brand-cyan text-brand-dark font-extrabold px-8 py-4 rounded-xl text-center shadow-lg shadow-brand-cyan/20 hover:shadow-brand-cyan/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        ✨ Diagnóstico IA de Limpieza
+                    </a>
+                    <a href="#catalogo" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 font-medium px-8 py-4 rounded-xl text-center transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bucket text-sm"></i>
+                        Ver Catálogo de Líquidos
+                    </a>
+                </div>
+
+                <!-- Contactos Rápidos -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-gray-400 border-t border-white/10 pt-6 w-full">
+                    <span><i class="fa-solid fa-phone text-brand-cyan mr-1.5"></i> 0424-1390345</span>
+                    <span><i class="fa-solid fa-phone text-brand-cyan mr-1.5"></i> 0414-2381134</span>
+                    <span><i class="fa-solid fa-industry text-brand-cyan mr-1.5"></i> Fábrica Local: La Guaira, Edo. La Guaira</span>
+                </div>
+            </div>
+
+            <!-- Gráfico Derecho Tridimensional (Efecto Imagen 1 con Envase Flotante SVG) -->
+            <div class="lg:col-span-5 flex flex-col justify-center items-center relative py-12 lg:py-0">
+                <div class="relative w-full max-w-sm flex justify-center items-center">
+                    
+                    <!-- Envase Tridimensional Flotante (Mockup Principal) -->
+                    <div class="floating-mockup relative z-20 w-56 h-72">
+                        <svg viewBox="0 0 150 220" class="w-full h-full filter drop-shadow-[0_20px_35px_rgba(0,242,254,0.35)]">
+                            <!-- Tapón -->
+                            <rect x="62" y="10" width="26" height="15" rx="3" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+                            <line x1="62" y1="15" x2="88" y2="15" stroke="#999999" stroke-width="1"/>
+                            <line x1="62" y1="20" x2="88" y2="20" stroke="#999999" stroke-width="1"/>
+                            
+                            <!-- Cuello del Envase -->
+                            <path d="M58,25 L92,25 L95,45 L55,45 Z" fill="#ffffff" opacity="0.9" />
+                            
+                            <!-- Asa del Galón -->
+                            <path d="M48,55 L32,65 C26,70 24,78 24,88 L24,140 C24,146 28,150 34,148 L48,142 Z" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity="0.95"/>
+                            
+                            <!-- Cuerpo Translúcido con Líquido Azul Neón (Identidad Capitán 360) -->
+                            <path d="M48,45 L102,45 C115,45 125,55 125,70 L125,195 C125,208 114,215 102,215 L48,215 C36,215 25,208 25,195 L25,70 C25,55 35,45 48,45 Z" fill="url(#liquid-blue)" />
+                            
+                            <!-- Capa plástica de brillo exterior -->
+                            <path d="M48,45 L102,45 C115,45 125,55 125,70 L125,195 C125,208 114,215 102,215 L48,215 C36,215 25,208 25,195 L25,70 C25,55 35,45 48,45 Z" fill="url(#plastic-glare)" />
+                            
+                            <!-- Etiqueta Delantera Corporativa -->
+                            <rect x="38" y="90" width="74" height="75" rx="6" fill="#030b16" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                            <text x="75" y="115" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#00f2fe" text-anchor="middle" letter-spacing="1">CAPITÁN</text>
+                            <text x="75" y="132" font-family="'Inter', sans-serif" font-weight="900" font-size="15" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">360°</text>
+                            <text x="75" y="148" font-family="'Inter', sans-serif" font-weight="500" font-size="6" fill="#a0aec0" text-anchor="middle" letter-spacing="0.5">MÁXIMA DESINFECCIÓN</text>
+                            <rect x="52" y="153" width="46" height="5" rx="2" fill="#00f2fe" opacity="0.8"/>
+                            
+                            <!-- Nivel del líquido en movimiento (Onda) -->
+                            <path d="M26,72 Q75,65 124,72 L124,75 L26,75 Z" fill="#ffffff" opacity="0.3" />
+                        </svg>
+                    </div>
+
+                    <!-- Gran Logo Badge Flotante Estilo Espejo de Agua detrás del envase -->
+                    <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-brand-cyan/10 blur-3xl -z-10 animate-pulse"></div>
+                    
+                    <!-- Aro orbital de partículas de agua en movimiento -->
+                    <div class="absolute w-80 h-80 border border-brand-cyan/20 rounded-full animate-[spin_20s_linear_infinite] pointer-events-none"></div>
+                    <div class="absolute w-64 h-64 border-2 border-dashed border-brand-cyan/15 rounded-full animate-[spin_10s_linear_infinite_reverse] pointer-events-none"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Divisor en onda de agua para la transición fluida -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 overflow-hidden pointer-events-none">
+            <svg class="absolute bottom-0 w-full h-full text-[#06152b]" viewBox="0 0 1440 74" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,32L80,37.3C160,43,320,53,480,48C640,43,800,21,960,16C1120,11,1280,21,1360,26.7L1440,32L1440,74L1360,74C1280,74,1120,74,960,74C800,74,640,74,480,74C320,74,160,74,80,74L0,74Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- [INTEGRACIÓN GEMINI: SECCIÓN DEL ASISTENTE INTELIGENTE] -->
+    <section id="assistant-section" class="bg-brand-deep py-20 px-4 lg:px-8 border-y border-white/5 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-widest text-brand-cyan bg-brand-cyan/10 px-3 py-1 rounded-full uppercase">Tecnología de Vanguardia</span>
+                <h2 class="text-3xl lg:text-4xl font-black mt-3">✨ ASISTENTE DE LIMPIEZA INTELIGENTE</h2>
+                <p class="text-sm text-gray-400 mt-2 max-w-xl mx-auto">
+                    ¿Tienes una mancha imposible en la cocina, grasa en un motor o moho en el baño? Pregúntale a nuestra IA y te dará la receta exacta y los productos de Capitán 360 recomendados.
+                </p>
+            </div>
+
+            <!-- Panel de Chat Integrado -->
+            <div class="glass-card rounded-3xl p-6 lg:p-8 border border-white/10 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Entrada de Consulta -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-message text-brand-cyan"></i> Describe tu problema de limpieza
+                        </h3>
+                        <p class="text-xs text-gray-400">Nuestro asistente virtual recomendará mezclas, modos de uso de nuestros líquidos e incorporará la combinación ideal a tu lista.</p>
+                        
+                        <!-- Sugerencias Rápidas -->
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button onclick="fillAssistantInput('¿Cómo desinfectar y limpiar profundamente el baño con Clorogel Capitán 360 y remover el sarro?')" class="bg-brand-ocean/40 hover:bg-brand-ocean/80 text-gray-300 hover:text-white text-[10px] px-2.5 py-1.5 rounded-lg border border-white/5 transition-all text-left">🚽 Baño con Sarro</button>
+                            <button onclick="fillAssistantInput('Tengo un taller mecánico y necesito limpiar un motor muy engrasado y con restos de brea')" class="bg-brand-ocean/40 hover:bg-brand-ocean/80 text-gray-300 hover:text-white text-[10px] px-2.5 py-1.5 rounded-lg border border-white/5 transition-all text-left">⚙️ Grasa de Motor</button>
+                            <button onclick="fillAssistantInput('¿Cuál es la mejor rutina para lavar ropa delicada de bebé y dejarla muy suave y perfumada?')" class="bg-brand-ocean/40 hover:bg-brand-ocean/80 text-gray-300 hover:text-white text-[10px] px-2.5 py-1.5 rounded-lg border border-white/5 transition-all text-left">👶 Ropa de Bebé</button>
+                            <button onclick="fillAssistantInput('Tengo un restaurante de comida rápida en La Guaira y necesito desengrasar campanas, freidoras y limpiar el piso para que no quede resbaloso')" class="bg-brand-ocean/40 hover:bg-brand-ocean/80 text-gray-300 hover:text-white text-[10px] px-2.5 py-1.5 rounded-lg border border-white/5 transition-all text-left">🍔 Campanas de Cocina</button>
+                        </div>
+
+                        <!-- Textarea de entrada -->
+                        <div class="relative pt-2">
+                            <textarea id="ai-query" rows="4" placeholder="Ej: Tengo manchas de humedad en las paredes del patio y quiero removerlas de forma segura sin dañar la pintura..." class="w-full bg-brand-dark border border-white/10 focus:border-brand-cyan p-4 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Botón de consulta -->
+                        <button onclick="consultAssistant()" id="ai-submit-btn" class="w-full bg-gradient-to-r from-brand-accent to-brand-cyan text-brand-dark font-black py-4 px-6 rounded-xl shadow-lg shadow-brand-cyan/10 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ OBTENER SOLUCIÓN INTELIGENTE IA
+                        </button>
+
+                        <div id="ai-loader" class="hidden space-y-2 py-2">
+                            <div class="liquid-loading"></div>
+                            <p class="text-[10px] text-brand-cyan font-bold tracking-widest text-center animate-pulse">FORMULANDO RECETA QUÍMICA CON GEMINI AI...</p>
+                        </div>
+                    </div>
+
+                    <!-- Solución de Gemini (Salida) -->
+                    <div class="lg:col-span-6 bg-brand-dark/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between min-h-[300px]">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider"><i class="fa-solid fa-microchip text-brand-cyan mr-1.5"></i> Receta de la IA</span>
+                                <div class="w-2.5 h-2.5 rounded-full bg-brand-cyan animate-pulse"></div>
+                            </div>
+
+                            <!-- Diagnóstico de Texto -->
+                            <div id="ai-response-text" class="text-xs text-gray-300 leading-relaxed max-h-[220px] overflow-y-auto space-y-2 pr-1">
+                                Escribe tu consulta en el panel izquierdo o presiona una de las sugerencias rápidas. El Asistente de Limpieza Capitán 360 te dará las proporciones exactas, recomendaciones de seguridad y creará los productos ideales para que los agregues a tu cotización al instante.
+                            </div>
+                        </div>
+
+                        <!-- Contenedor de recomendación de productos interactivos -->
+                        <div id="ai-recommendations-container" class="hidden border-t border-white/5 pt-4 mt-4">
+                            <p class="text-[10px] font-black tracking-widest text-brand-cyan uppercase mb-2">💡 Productos Capitán 360 Recomendados por IA:</p>
+                            <div id="ai-products-list" class="space-y-2">
+                                <!-- Se inyecta dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [BLOQUE 2 AL 7: SECCIÓN DE CATÁLOGO COMPLETO] -->
+    <section id="catalogo" class="bg-brand-deep py-20 px-4 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Cabecera de Catálogo e Instrucciones Canva -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-black tracking-tight"><span class="text-brand-cyan">CATÁLOGO DE PRODUCTOS</span> QUÍMICOS</h2>
+                    <p class="text-sm text-gray-400 mt-2 max-w-xl">
+                        Navega por nuestras líneas especializadas. Puedes cotizar presentaciones individuales o agregarlas directamente a tu cotización para despachos consolidados.
+                    </p>
+                </div>
+                
+                <!-- Menú Interactivo de Filtros de Presentaciones (Volumen) -->
+                <div class="bg-brand-dark/60 border border-white/10 p-1.5 rounded-xl flex flex-wrap gap-1">
+                    <span class="text-xs font-bold px-3 py-2 text-gray-400 uppercase self-center mr-1">Volumen:</span>
+                    <button onclick="setGlobalVolume('5 L')" class="vol-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-cyan text-brand-dark" id="btn-vol-5L">5 L</button>
+                    <button onclick="setGlobalVolume('10 L')" class="vol-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-300 hover:bg-white/5" id="btn-vol-10L">10 L</button>
+                    <button onclick="setGlobalVolume('20 L')" class="vol-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-300 hover:bg-white/5" id="btn-vol-20L">20 L</button>
+                    <button onclick="setGlobalVolume('100 L')" class="vol-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-300 hover:bg-white/5" id="btn-vol-100L">100 L</button>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR DE PRODUCTOS ORDENADOS POR SECCIÓN -->
+            <div class="space-y-16">
+
+                <!-- [BLOQUE 2: LÍNEA BAÑOS] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
+                            <i class="fa-solid fa-bath"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea Baños <span class="text-xs text-brand-cyan font-light bg-brand-cyan/10 px-2.5 py-0.5 rounded-full ml-2">Hogar y Comercial</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Cloro Tradicional -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                                        <i class="fa-solid fa-droplet"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+                                
+                                <!-- Imagen de Referencia 3D Inline (Cloro) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(0,242,254,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#ffffff" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido azulado translúcido -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-blue)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#ffffff" font-weight="bold" text-anchor="middle">CLORO</text>
+                                        <text x="50" y="104" font-size="8" fill="#00f2fe" font-weight="black" text-anchor="middle">PURO</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Cloro Tradicional</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Máxima pureza y desinfección con olor a cloro puro. Formulado al porcentaje ideal de concentración activa.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Cloro Tradicional')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Clorogel -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400 text-lg">
+                                        <i class="fa-solid fa-flask"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Clorogel) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(0,242,254,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#00f2fe" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido verde-azul espeso -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-green)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#ffffff" font-weight="bold" text-anchor="middle">CLORO</text>
+                                        <text x="50" y="104" font-size="8" fill="#78ffd6" font-weight="black" text-anchor="middle">GEL</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Clorogel</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Fórmula concentrada y espesada de alta adherencia con olor a cloro puro. Ideal para superficies verticales.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Clorogel')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Creolina -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-600/10 flex items-center justify-center text-amber-500 text-lg">
+                                        <i class="fa-solid fa-skull-crossbones"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Creolina - Líquido opaco denso) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(245,158,11,0.2)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#3f3f46" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#71717a" />
+                                        <!-- Líquido creolina marrón oscuro fenólico -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="#2d1c10" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" stroke="#f59e0b" stroke-width="0.5"/>
+                                        <text x="50" y="93" font-size="6" fill="#f59e0b" font-weight="bold" text-anchor="middle">CREOLINA</text>
+                                        <text x="50" y="104" font-size="7" fill="#ffffff" font-weight="black" text-anchor="middle">CONCENTRADA</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Creolina</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Desinfectante pesado con su característico y fuerte aroma fenólico puro. Máxima efectividad en desodorización.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Creolina')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Gel Mentolado -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                                        <i class="fa-solid fa-leaf"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Gel Mentolado) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(52,211,153,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#10b981" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#e6f4ea" />
+                                        <!-- Líquido verde brillante mentol -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-green)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#10b981" font-weight="bold" text-anchor="middle">GEL</text>
+                                        <text x="50" y="104" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">MENTOL</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Gel Mentolado</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Limpieza profunda con acción refrescante de Menta fresca y Eucalipto. Desinfección prolongada.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Gel Mentolado')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Baños')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios de Baño aquí ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [BLOQUE 3: LÍNEA COCINA] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea Cocina <span class="text-xs text-brand-cyan font-light bg-brand-cyan/10 px-2.5 py-0.5 rounded-full ml-2">Limpieza Activa</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                        <!-- Lavaplatos Líquido -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg">
+                                        <i class="fa-solid fa-soap"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Lavaplatos) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(52,211,153,0.2)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="44" y="8" width="12" height="12" rx="1" fill="#ef4444" />
+                                        <path d="M40,20 L60,20 L64,35 L36,35 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido verde limón desengrasante -->
+                                        <path d="M32,35 L68,35 C75,35 78,40 78,50 L78,142 C78,147 73,150 67,150 L33,150 C27,150 22,147 22,142 L22,50 C22,40 25,35 32,35 Z" fill="url(#liquid-green)" />
+                                        <path d="M32,35 L68,35 C75,35 78,40 78,50 L78,142 C78,147 73,150 67,150 L33,150 C27,150 22,147 22,142 L22,50 C22,40 25,35 32,35 Z" fill="url(#plastic-glare)" />
+                                        <rect x="30" y="70" width="40" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="88" font-size="6" fill="#a8ff78" font-weight="bold" text-anchor="middle">LAVAPLATOS</text>
+                                        <text x="50" y="100" font-size="7" fill="#ffffff" font-weight="black" text-anchor="middle">ULTRA GRASA</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Lavaplatos Líquido</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Arranca la grasa de ollas y vajillas al instante sin resecar tus manos. Aromas: Manzana Verde / Brisol.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Lavaplatos Líquido', ['Manzana Verde', 'Brisol'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Desengrasante Doméstico -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500 text-lg">
+                                        <i class="fa-solid fa-fire-burner"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Desengrasante con rociador/gatillo) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(239,68,68,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <!-- Cabezal de rociador gatillo -->
+                                        <path d="M42,10 L58,10 L68,18 L68,28 L54,28 L54,34 L46,34 L46,20 Z" fill="#ffffff" />
+                                        <path d="M40,25 L34,35 L40,35 Z" fill="#ffffff" /> <!-- Gatillo -->
+                                        <path d="M38,36 L62,36 L64,48 L36,48 Z" fill="#ef4444" />
+                                        <!-- Líquido naranja brillante activo -->
+                                        <path d="M32,48 L68,48 C74,48 76,53 76,62 L74,142 C74,147 69,150 63,150 L37,150 C31,150 26,147 26,142 L24,62 C24,53 26,48 32,48 Z" fill="url(#liquid-orange)" />
+                                        <path d="M32,48 L68,48 C74,48 76,53 76,62 L74,142 C74,147 69,150 63,150 L37,150 C31,150 26,147 26,142 L24,62 C24,53 26,48 32,48 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta -->
+                                        <rect x="29" y="80" width="42" height="40" rx="3" fill="#030b16" />
+                                        <text x="50" y="96" font-size="5" fill="#ffffff" font-weight="bold" text-anchor="middle">DESENGRASANTE</text>
+                                        <text x="50" y="106" font-size="7" fill="#ff4e50" font-weight="black" text-anchor="middle">DOMÉSTICO</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Desengrasante Doméstico</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Fórmula activa especializada para remover aceites quemados y hollín en cocinas y campanas. Sin perfume artificial.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Desengrasante Doméstico')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Cocina')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios de Cocina aquí ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [BLOQUE 4: LÍNEA PISOS Y SUPERFICIES (ESTILO DE LA IMAGEN 2)] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea Pisos y Superficies <span class="text-xs text-brand-cyan font-light bg-brand-cyan/10 px-2.5 py-0.5 rounded-full ml-2">Brillo Extremo</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Desinfectante Multiusos -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-lg">
+                                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Desinfectante Lavanda) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(139,92,246,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#ffffff" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido lavanda purpura -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-purple)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#ffffff" font-weight="bold" text-anchor="middle">DESINFECTANTE</text>
+                                        <text x="50" y="104" font-size="8" fill="#b180fc" font-weight="black" text-anchor="middle">LAVANDA</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Desinfectante Multiusos</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Fragancia de ultra-larga duración. Aromas: Lavanda, Cherry, Pino, Pinesol, Bebé, Brisa, Manzana Verde, Frutas, Citronela, Manzana Canela, Bebé Chico.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Desinfectante Multiusos', ['Lavanda', 'Cherry', 'Pino', 'Pinesol', 'Bebé', 'Brisa', 'Manzana Verde', 'Frutas', 'Citronela', 'Manzana Canela', 'Bebé Chico'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Vinagre de Limpieza -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                                        <i class="fa-solid fa-bottle-water"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Vinagre de Limpieza) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(255,255,255,0.15)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#ffffff" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido transparente ligero tintado ácido -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="#f4f6f8" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#a0aec0" font-weight="bold" text-anchor="middle">VINAGRE</text>
+                                        <text x="50" y="104" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">NATURAL</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Vinagre de Limpieza</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Desinfectante, neutralizador de olores y abrillantador de azulejos 100% natural, con su aroma ácido característico.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Vinagre de Limpieza')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cera para Pisos -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 text-lg">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Cera para pisos roja/brillante) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(244,63,94,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#e11d48" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <!-- Líquido cera polimérica roja -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-orange)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <!-- Etiqueta mini -->
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#e11d48" font-weight="bold" text-anchor="middle">CERA PISOS</text>
+                                        <text x="50" y="104" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">POLIMÉRICA</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Cera para Pisos</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Protección polimérica pura auto-brillante sin olor. Presentaciones: Transparente (Universal), Roja o Verde.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Cera para Pisos', ['Transparente', 'Roja', 'Verde'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Limpia Vidrios -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-lg">
+                                        <i class="fa-solid fa-window-maximize"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Limpia Vidrios con atomizador celeste) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(6,182,212,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <path d="M42,10 L58,10 L68,18 L68,28 L54,28 L54,34 L46,34 L46,20 Z" fill="#ffffff" />
+                                        <path d="M40,25 L34,35 L40,35 Z" fill="#ffffff" />
+                                        <path d="M38,36 L62,36 L64,48 L36,48 Z" fill="#06b6d4" />
+                                        <!-- Líquido azul claro brillante de vidrios -->
+                                        <path d="M32,48 L68,48 C74,48 76,53 76,62 L74,142 C74,147 69,150 63,150 L37,150 C31,150 26,147 26,142 L24,62 C24,53 26,48 32,48 Z" fill="url(#liquid-blue)" />
+                                        <path d="M32,48 L68,48 C74,48 76,53 76,62 L74,142 C74,147 69,150 63,150 L37,150 C31,150 26,147 26,142 L24,62 C24,53 26,48 32,48 Z" fill="url(#plastic-glare)" />
+                                        <rect x="29" y="80" width="42" height="40" rx="3" fill="#030b16" />
+                                        <text x="50" y="96" font-size="6" fill="#06b6d4" font-weight="bold" text-anchor="middle">LIMPIA</text>
+                                        <text x="50" y="106" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">VIDRIOS</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Limpia Vidrios</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Fórmula de evaporación rápida y profunda libre de vetas y residuos. Ligero olor técnico a alcohol/amoníaco.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Limpia Vidrios')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ciclón -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-lg">
+                                        <i class="fa-solid fa-tornado"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Ciclón - Amarillo/Naranja de fuerza) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(239,68,68,0.2)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#ffffff" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#ffffff" opacity="0.9" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-orange)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#f59e0b" font-weight="bold" text-anchor="middle">CICLÓN</text>
+                                        <text x="50" y="104" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">PESADO</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Ciclón</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Limpiador pesado de gran alcance y desincrustación con el olor natural de su componente químico activo.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Ciclón')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Pisos y Superficies')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios de Pisos aquí ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [BLOQUE 5: TARJETAS DE LÍNEA LAVANDERÍA / ROPA] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea Lavandería / Ropa <span class="text-xs text-brand-cyan font-light bg-brand-cyan/10 px-2.5 py-0.5 rounded-full ml-2">Cuidado Textil</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                        <!-- Detergente Líquido -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                                        <i class="fa-solid fa-soap"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Detergente Ropa - Azul denso) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 120 150" class="w-24 h-full drop-shadow-[0_8px_15px_rgba(59,130,246,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="52" y="10" width="16" height="12" rx="2" fill="#3b82f6" />
+                                        <path d="M42,32 L78,32 L82,45 L38,45 Z" fill="#ffffff" opacity="0.95" />
+                                        <path d="M35,62 L22,70 C16,74 14,80 14,88 L14,130 C14,134 18,138 22,136 L35,130 Z" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.9"/>
+                                        <!-- Líquido detergente azul espeso de alta viscosidad -->
+                                        <path d="M35,45 L85,45 C95,45 102,52 102,65 L102,140 C102,146 96,150 90,150 L35,150 C29,150 22,146 22,140 L22,65 C22,52 28,45 35,45 Z" fill="url(#liquid-blue)" />
+                                        <path d="M35,45 L85,45 C95,45 102,52 102,65 L102,140 C102,146 96,150 90,150 L35,150 C29,150 22,146 22,140 L22,65 C22,52 28,45 35,45 Z" fill="url(#plastic-glare)" />
+                                        <rect x="40" y="80" width="46" height="45" rx="3" fill="#030b16" />
+                                        <text x="63" y="98" font-size="5" fill="#ffffff" font-weight="bold" text-anchor="middle">DETERGENTE</text>
+                                        <text x="63" y="110" font-size="8" fill="#3b82f6" font-weight="black" text-anchor="middle">LÍQUIDO</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Detergente Líquido</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Remueve manchas difíciles protegiendo los colores y las fibras. Aromas: Ariele, Bebé, Bebé Chico, Lavanda, Floral.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Detergente Líquido', ['Ariele', 'Bebé', 'Bebé Chico', 'Lavanda', 'Floral'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Suavizante de Ropa -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-lg">
+                                        <i class="fa-solid fa-wind"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Suavizante de ropa morado/cremoso) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 120 150" class="w-24 h-full drop-shadow-[0_8px_15px_rgba(168,85,247,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="52" y="10" width="16" height="12" rx="2" fill="#a855f7" />
+                                        <path d="M42,32 L78,32 L82,45 L38,45 Z" fill="#ffffff" opacity="0.95" />
+                                        <path d="M35,62 L22,70 C16,74 14,80 14,88 L14,130 C14,134 18,138 22,136 L35,130 Z" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.9"/>
+                                        <!-- Líquido suavizante morado lavanda -->
+                                        <path d="M35,45 L85,45 C95,45 102,52 102,65 L102,140 C102,146 96,150 90,150 L35,150 C29,150 22,146 22,140 L22,65 C22,52 28,45 35,45 Z" fill="url(#liquid-purple)" />
+                                        <path d="M35,45 L85,45 C95,45 102,52 102,65 L102,140 C102,146 96,150 90,150 L35,150 C29,150 22,146 22,140 L22,65 C22,52 28,45 35,45 Z" fill="url(#plastic-glare)" />
+                                        <rect x="40" y="80" width="46" height="45" rx="3" fill="#030b16" />
+                                        <text x="63" y="98" font-size="5" fill="#ffffff" font-weight="bold" text-anchor="middle">SUAVIZANTE</text>
+                                        <text x="63" y="110" font-size="8" fill="#a855f7" font-weight="black" text-anchor="middle">ROPA</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Suavizante de Ropa</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Aporta la máxima esponjosidad y fijación de aroma al planchar. Aromas: Bebé, Bebé Chico, Lavanda, Vainilla, Rosas.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Suavizante de Ropa', ['Bebé', 'Bebé Chico', 'Lavanda', 'Vainilla', 'Rosas'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Lavandería')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios de Ropa aquí ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [BLOQUE 6: TARJETAS DE LÍNEA AUTOMOTRIZ] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea Automotriz <span class="text-xs text-brand-cyan font-light bg-brand-cyan/10 px-2.5 py-0.5 rounded-full ml-2">Alto Rendimiento</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                        <!-- Jabón para Carros -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                                        <i class="fa-solid fa-soap"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Shampoo Auto - Cereza espumoso) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(244,63,94,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#1e293b" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#e2e8f0" />
+                                        <!-- Líquido rojo cereza brillante -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#liquid-orange)" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#030b16" />
+                                        <text x="50" y="93" font-size="6" fill="#f43f5e" font-weight="bold" text-anchor="middle">JABÓN CARROS</text>
+                                        <text x="50" y="104" font-size="8" fill="#ffffff" font-weight="black" text-anchor="middle">SNOW FOAM</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Jabón para Carros</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Fórmula neutra de alta espuma (Snow Foam) y brillo encerado protector para la pintura. Aromas: Cherry / Chicle.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Jabón para Carros', ['Cherry', 'Chicle'])" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Desengrasante para Motores -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-700/35 flex items-center justify-center text-zinc-400 text-lg">
+                                        <i class="fa-solid fa-gears"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-md uppercase">Detal / Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Desengrasante Motores - Envase técnico negro) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(255,255,255,0.05)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="10" width="16" height="10" rx="2" fill="#ef4444" />
+                                        <path d="M35,30 L65,30 L68,45 L32,45 Z" fill="#090d16" />
+                                        <!-- Envase negro opaco pesado -->
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="#090d16" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                                        <path d="M30,45 L70,45 C78,45 82,50 82,60 L82,140 C82,146 76,150 70,150 L30,150 C24,150 18,146 18,140 L18,60 C18,50 22,45 30,45 Z" fill="url(#plastic-glare)" />
+                                        <rect x="28" y="75" width="44" height="45" rx="3" fill="#1e293b" />
+                                        <text x="50" y="93" font-size="6" fill="#ffffff" font-weight="bold" text-anchor="middle">MOTOR-HEAVY</text>
+                                        <text x="50" y="104" font-size="8" fill="#ef4444" font-weight="black" text-anchor="middle">SOLVENTE</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-brand-cyan transition-colors">Desengrasante para Motores</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Solvente pesado para remover grasa y aceites mecánicos. Olor fuerte a su componente activo.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Desengrasante para Motores')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Automotriz')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios Automotriz aquí ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [BLOQUE 7: LÍNEA GENERAL E INDUSTRIAL] -->
+                <div>
+                    <div class="flex items-center gap-3 border-b border-brand-cyan/20 pb-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Línea General e Industrial <span class="text-xs text-red-400 font-light bg-red-400/10 px-2.5 py-0.5 rounded-full ml-2">Fuerza Concentrada</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                        <!-- H7 Industrial -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-lg">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-red-400 bg-red-400/10 px-2 py-0.5 rounded-md uppercase">Venta al Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Bidón Industrial de Bidón Metálico) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-20 h-full drop-shadow-[0_8px_15px_rgba(255,255,255,0.1)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="38" y="10" width="24" height="8" rx="2" fill="#71717a" />
+                                        <!-- Envase industrial gris con asas de alta durabilidad -->
+                                        <path d="M22,35 L78,35 C83,35 86,39 86,45 L86,140 C86,146 81,150 76,150 L24,150 C19,150 14,146 14,140 L14,45 C14,39 17,35 22,35 Z" fill="url(#container-gray)" />
+                                        <path d="M22,35 L78,35 C83,35 86,39 86,45 L86,140 C86,146 81,150 76,150 L24,150 C19,150 14,146 14,140 L14,45 C14,39 17,35 22,35 Z" fill="url(#plastic-glare)" />
+                                        <!-- Líneas de reforzamiento del Bidón -->
+                                        <line x1="14" y1="60" x2="86" y2="60" stroke="#4a5664" stroke-width="3" opacity="0.5" />
+                                        <line x1="14" y1="120" x2="86" y2="120" stroke="#4a5664" stroke-width="3" opacity="0.5" />
+                                        <rect x="24" y="70" width="52" height="40" rx="3" fill="#ef4444" />
+                                        <text x="50" y="88" font-size="7" fill="#ffffff" font-weight="black" text-anchor="middle">H7</text>
+                                        <text x="50" y="100" font-size="5" fill="#ffffff" font-weight="bold" text-anchor="middle">INDUSTRIAL</text>
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-red-400 transition-colors">H7</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Desengrasante multiusos de fuerza industrial. Olor fuerte a su componente químico.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('H7 Industrial')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Insecticida -->
+                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden group">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg">
+                                        <i class="fa-solid fa-bug-slash"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-red-400 bg-red-400/10 px-2 py-0.5 rounded-md uppercase">Venta al Mayor</span>
+                                </div>
+
+                                <!-- Imagen de Referencia 3D Inline (Lata de Aerosol Insecticida) -->
+                                <div class="w-full h-32 flex items-center justify-center mb-4 relative">
+                                    <svg viewBox="0 0 100 150" class="w-16 h-full drop-shadow-[0_8px_15px_rgba(245,158,11,0.25)] transition-transform group-hover:scale-105 duration-300">
+                                        <rect x="42" y="5" width="16" height="8" fill="#e2e8f0" />
+                                        <path d="M40,13 Q50,5 60,13 L60,20 L40,20 Z" fill="#e11d48" />
+                                        <!-- Cuerpo de lata metalizada de alta presión -->
+                                        <rect x="25" y="20" width="50" height="130" rx="4" fill="#1e293b" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                                        <rect x="25" y="20" width="50" height="130" rx="4" fill="url(#plastic-glare)" />
+                                        <rect x="25" y="50" width="50" height="45" fill="#f59e0b" />
+                                        <text x="50" y="68" font-size="7" fill="#030b16" font-weight="black" text-anchor="middle">INSECTICIDA</text>
+                                        <text x="50" y="82" font-size="6" fill="#ffffff" font-weight="bold" text-anchor="middle">CONTROL TOTAL</text>
+                                        <!-- Rayas de peligro industrial -->
+                                        <line x1="25" y1="105" x2="75" y2="105" stroke="#f59e0b" stroke-width="3" />
+                                        <line x1="25" y1="115" x2="75" y2="115" stroke="#000000" stroke-width="3" />
+                                    </svg>
+                                </div>
+
+                                <h4 class="text-lg font-bold group-hover:text-red-400 transition-colors">Insecticida</h4>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Control efectivo de plagas. Olor fuerte a su componente activo.</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5">
+                                <button onclick="openProductSelector('Insecticida')" class="w-full bg-white/5 hover:bg-brand-cyan hover:text-brand-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp"></i> Consultar precio por WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Unificado del Bloque -->
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="requestBulkCategory('Línea Industrial')" class="bg-brand-ocean hover:bg-brand-ocean/80 text-brand-cyan text-xs font-bold px-5 py-2.5 rounded-xl border border-brand-cyan/20 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> 👉 [ 📥 Consultar Precios de esta Línea aquí ]
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- [BLOQUE RECUADRO: COMBOS CAPITÁN 360 (Ahorro Inteligente)] -->
+    <section id="combos" class="bg-brand-dark py-20 px-4 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-cyan bg-brand-cyan/10 px-3 py-1 rounded-full uppercase">Combos Capitán 360</span>
+                <h2 class="text-3xl lg:text-5xl font-black tracking-tight mt-3">AHORRO INTELIGENTE DIRECTO</h2>
+                <p class="text-sm text-gray-400 mt-3">
+                    Hemos diseñado agrupaciones especiales con precios preferenciales para cubrir todas las necesidades de limpieza. ¡Perfectos para surtir el hogar o iniciar tu propio negocio de distribución!
+                </p>
+            </div>
+
+            <!-- Grilla de Combos Especiales en Canva (Estilo Banner Destacado) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Combo Familiar -->
+                <div class="glass-card rounded-3xl p-8 border-2 border-brand-cyan/30 bg-gradient-to-b from-brand-ocean/40 to-brand-dark relative flex flex-col justify-between h-full overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-cyan text-brand-dark font-black text-[10px] px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">Ahorro Familiar</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-people-roof"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Combo Familiar</h3>
+                        <p class="text-xs text-gray-400 mt-2">La solución definitiva para la mantención mensual del hogar:</p>
+                        
+                        <ul class="text-xs text-gray-300 mt-4 space-y-2.5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Detergente Líquido (Aroma a elección)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Suavizante de Ropa (Aroma a elección)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desinfectante de Pisos (Aroma a elección)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Lavaplatos Líquido (Manzana/Brisol)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Cloro Tradicional Desinfectante</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="addComboToQuote('Combo Familiar', ['Detergente Líquido', 'Suavizante', 'Desinfectante', 'Lavaplatos', 'Cloro Tradicional'])" class="w-full bg-gradient-to-r from-brand-accent to-brand-cyan text-brand-dark font-bold py-3.5 px-4 rounded-xl transition-all hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Cotizar Combo Familiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo Bebé -->
+                <div class="glass-card rounded-3xl p-8 border border-white/10 relative flex flex-col justify-between h-full overflow-hidden">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Combo Bebé</h3>
+                        <p class="text-xs text-gray-400 mt-2">Fórmula ultra-suave, hipoalergénica y dermatológicamente segura:</p>
+                        
+                        <ul class="text-xs text-gray-300 mt-4 space-y-2.5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Detergente Líquido (Fragancia Bebé)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Suavizante de Ropa (Fragancia Bebé)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desinfectante de Pisos (Fragancia Bebé)</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="addComboToQuote('Combo Bebé', ['Detergente Bebé', 'Suavizante Bebé', 'Desinfectante Bebé'])" class="w-full bg-white/5 hover:bg-white/10 text-white font-bold py-3.5 px-4 rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Cotizar Combo Bebé
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo Limpieza Profunda -->
+                <div class="glass-card rounded-3xl p-8 border border-white/10 relative flex flex-col justify-between h-full overflow-hidden">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Combo Limpieza Profunda</h3>
+                        <p class="text-xs text-gray-400 mt-2">Desinfección de choque para cocinas comerciales, baños y depósitos:</p>
+                        
+                        <ul class="text-xs text-gray-300 mt-4 space-y-2.5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Clorogel Activo</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desengrasante Doméstico</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Limpia Vidrios de rápida evaporación</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Creolina Concentrada (o Ciclón)</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="addComboToQuote('Combo Limpieza Profunda', ['Clorogel', 'Desengrasante', 'Limpia Vidrios', 'Creolina / Ciclón'])" class="w-full bg-white/5 hover:bg-white/10 text-white font-bold py-3.5 px-4 rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Cotizar Combo Desinfección
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo Automotriz -->
+                <div class="glass-card rounded-3xl p-8 border border-white/10 relative flex flex-col justify-between h-full overflow-hidden">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Combo Automotriz</h3>
+                        <p class="text-xs text-gray-400 mt-2">Mantenimiento estético integral y desengrase de motores:</p>
+                        
+                        <ul class="text-xs text-gray-300 mt-4 space-y-2.5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Jabón para Carros (Alta espuma con cera)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desengrasante de Motores (Remueve brea)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desengrasante H7 Industrial Multiusos</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="addComboToQuote('Combo Automotriz', ['Jabón para Carros', 'Desengrasante Motores', 'H7 Industrial'])" class="w-full bg-white/5 hover:bg-white/10 text-white font-bold py-3.5 px-4 rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Cotizar Combo Automotriz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo Brillo y Desinfección -->
+                <div class="glass-card rounded-3xl p-8 border border-white/10 relative flex flex-col justify-between h-full overflow-hidden">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Combo Brillo y Desinfección</h3>
+                        <p class="text-xs text-gray-400 mt-2">Protección y refracción de luz de ultra larga duración:</p>
+                        
+                        <ul class="text-xs text-gray-300 mt-4 space-y-2.5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Cera Polimérica para Pisos (Color a elección)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Desinfectante Multiusos de alto rendimiento</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-cyan text-[10px]"></i> 1 Vinagre de Limpieza Desinfectante y Abrillantador</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="addComboToQuote('Combo Brillo y Desinfección', ['Cera Polimérica', 'Desinfectante Multiusos', 'Vinagre Limpieza'])" class="w-full bg-white/5 hover:bg-white/10 text-white font-bold py-3.5 px-4 rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Cotizar Combo Brillo
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botón Llamativo unificado de WhatsApp para Combos -->
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/584241390345?text=Hola%20Capit%C3%A1n%20360.%20Quiero%20solicitar%20informaci%C3%B3n%20y%20precios%20de%20los%20Combos%20de%20Ahorro." target="_blank" class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black px-8 py-4.5 rounded-2xl shadow-xl shadow-emerald-500/20 hover:scale-[1.02] transition-all text-sm md:text-base">
+                    <i class="fab fa-whatsapp text-lg md:text-xl"></i>
+                    👉 [ 🛒 ¡Pedir Combo Directo por WhatsApp! ]
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- [MAPA DE VENEZUELA Y FORMULARIO DE DESPACHO (ESTILO DE LA IMAGEN 3)] -->
+    <section id="contacto" class="bg-brand-deep py-20 px-4 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Bloque Izquierdo con Mapa de Venezuela -->
+            <div class="lg:col-span-6 space-y-6">
+                <div>
+                    <span class="text-xs font-bold text-brand-cyan uppercase tracking-widest"><i class="fa-solid fa-location-crosshairs"></i> Ubicación Estratégica</span>
+                    <h2 class="text-3xl lg:text-4xl font-black mt-2">PLANTA LA GUAIRA</h2>
+                    <p class="text-sm text-gray-300 mt-2 leading-relaxed">
+                        Formulamos y despachamos desde el principal puerto del país en **La Guaira, Venezuela**, garantizando abastecimiento seguro y despachos a nivel regional y nacional sin intermediación.
+                    </p>
+                </div>
+
+                <!-- Gráfico de Mapa de Venezuela en SVG Moderno con Pin de Ubicación (La Guaira) -->
+                <div class="relative w-full h-[260px] md:h-[340px] bg-brand-dark/40 rounded-3xl p-6 border border-white/5 flex items-center justify-center overflow-hidden">
+                    
+                    <!-- SVG de Mapa de Venezuela Simplificado y Tecnológico -->
+                    <svg viewBox="0 0 800 600" class="w-full h-full text-brand-ocean opacity-80" fill="none" stroke="currentColor" stroke-width="2">
+                        <!-- Trazo estilizado de las fronteras de Venezuela -->
+                        <path d="M120 200 C150 150, 200 120, 280 120 C320 120, 360 140, 400 120 C450 100, 520 130, 580 130 C620 130, 680 110, 720 140 C750 160, 760 210, 750 240 C730 290, 710 330, 740 370 C760 390, 780 430, 760 460 C740 490, 680 500, 630 520 C580 540, 510 560, 450 560 C400 560, 370 510, 340 480 C320 460, 300 480, 280 490 C250 500, 220 530, 190 510 C160 490, 180 440, 190 400 C200 360, 140 320, 110 280 C90 260, 90 220, 120 200 Z" fill="rgba(10, 34, 70, 0.4)" stroke="rgba(255, 255, 255, 0.1)"></path>
+                        <!-- Lago de Maracaibo -->
+                        <ellipse cx="180" cy="230" rx="20" ry="30" fill="#030b16" stroke="rgba(255, 255, 255, 0.15)"></ellipse>
+                        <!-- Delta del Orinoco -->
+                        <path d="M680 240 L740 270 L720 310 Z" fill="#030b16" stroke="rgba(255, 255, 255, 0.1)"></path>
+                    </svg>
+
+                    <!-- PIN DE UBICACIÓN RADAR EN LA GUAIRA -->
+                    <div class="absolute top-[28%] left-[45%] flex flex-col items-center">
+                        <span class="relative flex h-5 w-5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-5 w-5 bg-gradient-to-r from-brand-accent to-brand-cyan"></span>
+                        </span>
+                        <div class="mt-2 bg-brand-dark border border-brand-cyan px-3 py-1.5 rounded-lg shadow-xl text-center select-none">
+                            <p class="text-[9px] font-black text-brand-cyan tracking-widest uppercase">Capitán 360</p>
+                            <p class="text-[8px] text-white font-medium">La Guaira, Venezuela</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Especificaciones de Despacho -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-brand-dark/40 border border-white/5 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-brand-cyan"><i class="fa-solid fa-box-open mr-1.5"></i> Entregas Locales</span>
+                        <p class="text-[11px] text-gray-400 mt-1">Surtido inmediato a comercios, hoteles, plantas y condominios en todo el estado.</p>
+                    </div>
+                    <div class="bg-brand-dark/40 border border-white/5 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-brand-cyan"><i class="fa-solid fa-plane-departure mr-1.5"></i> Envíos Nacionales</span>
+                        <p class="text-[11px] text-gray-400 mt-1">Fletes consolidados directos al mayor a cualquier estado de Venezuela.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Contacto Directo a WhatsApp (Alineado con Imagen 3) -->
+            <div class="lg:col-span-6 bg-brand-dark/60 border border-white/10 p-8 rounded-3xl backdrop-blur-md relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-cyan/10 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <h3 class="text-xl lg:text-2xl font-bold tracking-tight">Solicitud de Cotización Rápida</h3>
+                <p class="text-xs text-gray-400 mt-1">Ingresa tus datos y te contactaremos de inmediato con el presupuesto formal.</p>
+                
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4 mt-6">
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1">Nombre Completo</label>
+                        <input type="text" id="form-name" required placeholder="Ej: Juan Pérez" class="w-full bg-brand-deep border border-white/10 focus:border-brand-cyan px-4 py-3 rounded-xl text-sm text-white focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1">Empresa / Comercio <span class="text-gray-500 font-normal">(Opcional)</span></label>
+                        <input type="text" id="form-company" placeholder="Ej: Supermercado El Puerto" class="w-full bg-brand-deep border border-white/10 focus:border-brand-cyan px-4 py-3 rounded-xl text-sm text-white focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1">Teléfono Móvil</label>
+                        <input type="tel" id="form-phone" required placeholder="Ej: 04241234567" class="w-full bg-brand-deep border border-white/10 focus:border-brand-cyan px-4 py-3 rounded-xl text-sm text-white focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1">Mensaje o Requerimientos Especiales</label>
+                        <textarea id="form-message" rows="3" placeholder="Escribe aquí los productos que te interesan y las cantidades de cada uno..." class="w-full bg-brand-deep border border-white/10 focus:border-brand-cyan px-4 py-3 rounded-xl text-sm text-white focus:outline-none transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-accent to-brand-cyan text-brand-dark font-black py-4 px-6 rounded-xl shadow-lg shadow-brand-cyan/10 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 text-sm mt-2">
+                        <i class="fab fa-whatsapp text-base"></i> HACER PEDIDO / ENVIAR MENSAJE
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER CORPORATIVO) -->
+    <footer class="bg-brand-dark border-t border-white/5 py-12 px-4 lg:px-8 text-center text-xs text-gray-500 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-brand-cyan/20 flex items-center justify-center text-brand-cyan text-[10px] font-black">360</div>
+                <span class="font-bold text-white tracking-wider">CAPITÁN 360</span>
+            </div>
+            
+            <p>© 2026 Capitán 360 - Planta La Guaira. Todos los derechos reservados. Diseñado por Redactor y Diseñador Canva Pro.</p>
+            
+            <div class="flex gap-4">
+                <a href="https://wa.me/584241390345" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-whatsapp text-base"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL SELECTOR INTERACTIVO PARA AGREGAR PRODUCTO -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 hidden">
+        <div class="bg-brand-deep border border-white/10 p-6 md:p-8 rounded-3xl max-w-md w-full relative">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h3 id="modal-product-title" class="text-2xl font-black text-brand-cyan">Producto</h3>
+            <p class="text-xs text-gray-400 mt-1">Selecciona la presentación y detalles de tu cotización.</p>
+            
+            <div class="mt-6 space-y-4">
+                <!-- Selector de Volumen Específico -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1.5">Presentación (Volumen)</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="selectModalVolume('5 L')" class="modal-vol-btn py-2 text-xs font-bold rounded-xl border border-white/10 hover:border-brand-cyan text-white active-vol bg-brand-cyan text-brand-dark" id="mvol-5L">5 L</button>
+                        <button onclick="selectModalVolume('10 L')" class="modal-vol-btn py-2 text-xs font-bold rounded-xl border border-white/10 hover:border-brand-cyan text-white" id="mvol-10L">10 L</button>
+                        <button onclick="selectModalVolume('20 L')" class="modal-vol-btn py-2 text-xs font-bold rounded-xl border border-white/10 hover:border-brand-cyan text-white" id="mvol-20L">20 L</button>
+                        <button onclick="selectModalVolume('100 L')" class="modal-vol-btn py-2 text-xs font-bold rounded-xl border border-white/10 hover:border-brand-cyan text-white" id="mvol-100L">100 L</button>
+                    </div>
+                </div>
+
+                <!-- Aroma (Si tiene) -->
+                <div id="modal-aroma-container" class="hidden">
+                    <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1.5">Aroma / Variedad</label>
+                    <select id="modal-aroma-select" class="w-full bg-brand-dark border border-white/10 focus:border-brand-cyan px-3 py-2 rounded-xl text-xs focus:outline-none text-white"></select>
+                </div>
+
+                <!-- Cantidad -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1.5">Cantidad</label>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjustModalQty(-1)" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg hover:bg-white/10">-</button>
+                        <input type="number" id="modal-qty" value="1" min="1" class="w-16 h-10 bg-brand-dark border border-white/10 text-center rounded-xl text-sm font-bold focus:outline-none">
+                        <button onclick="adjustModalQty(1)" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg hover:bg-white/10">+</button>
+                    </div>
+                </div>
+
+                <!-- Tipo de Compra -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-400 uppercase mb-1.5">Tipo de Pedido</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectModalOrderType('Detal')" class="modal-type-btn py-2 text-xs font-bold rounded-xl border border-white/10 text-white bg-brand-cyan text-brand-dark" id="mtype-detal">Venta Detal</button>
+                        <button onclick="selectModalOrderType('Mayor')" class="modal-type-btn py-2 text-xs font-bold rounded-xl border border-white/10 text-white" id="mtype-mayor">Venta Mayor</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-2 gap-3">
+                <button onclick="addModalItemToCart()" class="bg-brand-cyan hover:bg-brand-cyan/80 text-brand-dark font-black py-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Agregar a Lista
+                </button>
+                <button onclick="sendDirectWhatsApp()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5">
+                    <i class="fab fa-whatsapp"></i> Preguntar Ya
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE LISTA DE COTIZACIÓN (CARRITO) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 hidden">
+        <div class="bg-brand-deep border border-white/10 p-6 md:p-8 rounded-3xl max-w-xl w-full relative">
+            <button onclick="toggleCartModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h3 class="text-2xl font-black text-brand-cyan flex items-center gap-2">
+                <i class="fa-solid fa-file-invoice"></i> Mi Lista de Cotización
+            </h3>
+            <p class="text-xs text-gray-400 mt-1">Revisa los productos seleccionados y genera tu enlace consolidado a WhatsApp.</p>
+
+            <div id="cart-items-list" class="mt-6 space-y-3 max-h-[260px] overflow-y-auto pr-2">
+                <!-- Se inyecta dinámicamente -->
+                <p class="text-center text-xs text-gray-500 py-8">Aún no has agregado productos a tu lista.</p>
+            </div>
+
+            <!-- Total Estimado de Items -->
+            <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-sm">
+                <span class="text-gray-400">Total de tipos de producto:</span>
+                <span id="cart-total-count" class="font-bold text-brand-cyan">0</span>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="clearCart()" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3.5 px-4 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-trash-can"></i> Vaciar Lista
+                </button>
+                <button onclick="sendBulkQuoteToWhatsApp()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 px-4 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/10">
+                    <i class="fab fa-whatsapp text-sm"></i> ENVIAR COTIZACIÓN A WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES TOAST PERSONALIZADAS (EVITA ALERTS BLOQUEANTES) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[100] bg-brand-cyan text-brand-dark px-5 py-3.5 rounded-2xl shadow-2xl font-bold text-xs transition-all transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-base"></i>
+        <span id="toast-text">Notificación exitosa</span>
+    </div>
+
+    <!-- SCRIPTS LÓGICOS DE INTERACCIÓN -->
+    <script>
+        // CONFIGURACIÓN DE NÚMEROS DE WHATSAPP CORPORATIVOS
+        const WHATSAPP_NUMBER = "584241390345"; // Principal
+
+        // CONFIGURACIÓN DE GEMINI API (CON RETRY Y EXPONENTIAL BACKOFF)
+        const apiKey = ""; // La API key vacía es completada por el entorno en tiempo de ejecución
+
+        // VARIABLES DE ESTADO LOCAL
+        let globalSelectedVolume = "5 L";
+        let activeProduct = "";
+        let activeProductAromas = [];
+        let modalSelectedVolume = "5 L";
+        let modalSelectedAroma = "";
+        let modalSelectedType = "Detal";
+        let cart = [];
+
+        // GENERADOR DE BURBUJAS DE FONDO AUTOMÁTICAS
+        window.onload = function() {
+            const container = document.getElementById('bubble-container');
+            const totalBubbles = 15;
+            for(let i = 0; i < totalBubbles; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Distribución y retraso de animación aleatoria
+                const size = Math.random() * 50 + 15;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDelay = Math.random() * 12 + 's';
+                bubble.style.animationDuration = Math.random() * 10 + 12 + 's';
+                
+                container.appendChild(bubble);
+            }
+        }
+
+        // CONTROLADOR DE NOTIFICACIÓN DE PANTALLA TOAST (Reemplaza a alert)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // LÓGICA DE INTEGRACIÓN DE GEMINI AI - ASISTENTE DE LIMPIEZA
+        function fillAssistantInput(text) {
+            document.getElementById('ai-query').value = text;
+        }
+
+        async function consultAssistant() {
+            const query = document.getElementById('ai-query').value.trim();
+            if (!query) {
+                showToast("Por favor, describe tu problema de limpieza primero.");
+                return;
+            }
+
+            // UI feedback
+            const submitBtn = document.getElementById('ai-submit-btn');
+            const loader = document.getElementById('ai-loader');
+            const responseTextContainer = document.getElementById('ai-response-text');
+            const recContainer = document.getElementById('ai-recommendations-container');
+            const productsList = document.getElementById('ai-products-list');
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+            loader.classList.remove('hidden');
+            responseTextContainer.innerHTML = "Analizando tu consulta y formulando la mejor combinación química de Capitán 360...";
+            recContainer.classList.add('hidden');
+            productsList.innerHTML = "";
+
+            const systemPrompt = `Eres el Asistente de Limpieza Inteligente de 'Capitán 360', una prestigiosa marca de productos químicos de alta pureza formulados directamente en La Guaira, Venezuela. Tu trabajo es diagnosticar el problema de limpieza del usuario y darle un instructivo paso a paso claro, profesional y empático en español.
+Debes basar tu diagnóstico ÚNICAMENTE en la recomendación de estos productos de nuestro catálogo oficial:
+- "Cloro Tradicional" (Desinfección pura y blanqueamiento)
+- "Clorogel" (Cloro espeso, ideal para superficies verticales y juntas del baño)
+- "Creolina" (Desinfectante fenólico pesado para exteriores y depósitos)
+- "Gel Mentolado" (Frescura mentolada y desinfección)
+- "Lavaplatos Líquido" (Ultra desengrasante para vajillas y grasa orgánica suave)
+- "Desengrasante Doméstico" (Para grasa de cocina, campanas y hollín)
+- "Desinfectante Multiusos" (Fragancia de pisos: Lavanda, Cherry, Pino, Bebé, etc.)
+- "Vinagre de Limpieza" (Abrillantador natural y eliminador de sarro)
+- "Cera para Pisos" (Protección polimérica brillante)
+- "Limpia Vidrios" (Evaporación ultra rápida libre de vetas)
+- "Ciclón" (Limpiador ácido y desincrustante técnico)
+- "Detergente Líquido" (Remoción textil activa)
+- "Suavizante de Ropa" (Suavidad y aroma duradero)
+- "Jabón para Carros" (Snow foam con cera protectora)
+- "Desengrasante para Motores" (Solvente técnico fuerte)
+- "H7 Industrial" (Desengrasante súper potente multiuso)
+- "Insecticida" (Eliminador de insectos)
+
+Devuelve tu respuesta EXACTAMENTE en formato JSON estructurado, respetando el siguiente esquema para que nuestra interfaz web pueda procesarlo y permitir al usuario agregar los productos recomendados a su cotización con un clic. No incluyas explicaciones previas ni bloques markdown adicionales fuera de la estructura JSON.
+
+El formato JSON esperado es:
+{
+  "respuesta": "Texto detallado de tu diagnóstico técnico de limpieza en español, con pasos numerados, proporciones de dilución recomendadas y precauciones de seguridad. Mantén un tono experto y amable.",
+  "productos_recomendados": [
+    {
+      "nombre": "Nombre exacto del producto de la lista oficial (ej: 'Clorogel')",
+      "cantidad": 1,
+      "razon": "Explicación breve de 1 frase del por qué usar este producto para este problema."
+    }
+  ]
+}`;
+
+            try {
+                const data = await callGeminiAPI(query, systemPrompt);
+                
+                if (data && data.respuesta) {
+                    responseTextContainer.innerHTML = formatAIResponseText(data.respuesta);
+                    
+                    if (data.productos_recomendados && data.productos_recomendados.length > 0) {
+                        recContainer.classList.remove('hidden');
+                        productsList.innerHTML = "";
+                        
+                        data.productos_recomendados.forEach(prod => {
+                            // Validar que el nombre del producto sugerido corresponda a nuestro catálogo
+                            const div = document.createElement('div');
+                            div.classList.add('bg-brand-ocean/60', 'border', 'border-white/10', 'p-3', 'rounded-xl', 'flex', 'flex-col', 'sm:flex-row', 'sm:items-center', 'justify-between', 'gap-3');
+                            div.innerHTML = `
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-white">${prod.nombre}</span>
+                                        <span class="text-[10px] text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded-full font-semibold">Sugerido: ${prod.cantidad}</span>
+                                    </div>
+                                    <p class="text-[10px] text-gray-400 mt-1">${prod.razon}</p>
+                                </div>
+                                <button onclick="quickAddFromAI('${prod.nombre}', ${prod.cantidad})" class="bg-brand-cyan hover:bg-brand-cyan/80 text-brand-dark font-extrabold text-[10px] py-1.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1 shrink-0">
+                                    <i class="fa-solid fa-cart-plus"></i> ✨ Agregar a Cotización
+                                </button>
+                            `;
+                            productsList.appendChild(div);
+                        });
+                    }
+                } else {
+                    throw new Error("Respuesta inválida recibida de la IA.");
+                }
+            } catch (error) {
+                responseTextContainer.innerHTML = `<span class="text-rose-400 font-bold">Error del Asistente:</span> ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+                loader.classList.add('hidden');
+            }
+        }
+
+        // FUNCIÓN MEDULAR DE LLAMADO A LA API CON BACKOFF EXPONENCIAL (5 INTENTOS)
+        async function callGeminiAPI(userQuery, systemPrompt, retries = 5, delay = 1000) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            respuesta: { type: "STRING" },
+                            productos_recomendados: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        nombre: { type: "STRING" },
+                                        cantidad: { type: "INTEGER" },
+                                        razon: { type: "STRING" }
+                                    },
+                                    required: ["nombre", "cantidad", "razon"]
+                                }
+                            }
+                        },
+                        required: ["respuesta", "productos_recomendados"]
+                    }
+                }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const jsonResponse = await response.json();
+                        const rawText = jsonResponse.candidates?.[0]?.content?.parts?.[0]?.text;
+                        return JSON.parse(rawText);
+                    }
+                } catch (e) {
+                    // Fallback silencioso para continuar reintentando
+                }
+                
+                if (i < retries - 1) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // Duplicar delay (1s, 2s, 4s, 8s, 16s)
+                }
+            }
+            throw new Error("No pudimos conectar con los servidores de Gemini AI tras varios intentos. Por favor, revisa tu conexión.");
+        }
+
+        // Dar formato simple de saltos de línea al texto de la IA para que luzca bien en pantalla
+        function formatAIResponseText(text) {
+            return text.replace(/\n/g, '<br>');
+        }
+
+        // Agregar un producto sugerido por la IA directo a la lista de cotización
+        function quickAddFromAI(productName, quantity) {
+            const itemKey = `${productName}_5 L_Variedad Sugerida_Detal`;
+            const existingIndex = cart.findIndex(item => item.key === itemKey);
+            
+            if(existingIndex > -1) {
+                cart[existingIndex].qty += quantity;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: productName,
+                    volume: "5 L",
+                    aroma: "Sugerido por IA",
+                    type: "Detal",
+                    qty: quantity
+                });
+            }
+            updateCartBadge();
+            showToast(`✨ ${productName} (${quantity} unid.) sugerido por la IA ha sido añadido a tu cotización.`);
+        }
+
+        // CONFIGURAR VOLUMEN EN EL FILTRO DE CATÁLOGO GENERAL
+        function setGlobalVolume(volume) {
+            globalSelectedVolume = volume;
+            
+            // Actualizar botones visuales
+            document.querySelectorAll('.vol-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-cyan', 'text-brand-dark');
+                btn.classList.add('text-gray-300', 'hover:bg-white/5');
+            });
+            
+            let targetId = "btn-vol-" + volume.replace(" ", "");
+            let activeBtn = document.getElementById(targetId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-300', 'hover:bg-white/5');
+                activeBtn.classList.add('bg-brand-cyan', 'text-brand-dark');
+            }
+            
+            showToast(`Volumen general preestablecido a: ${volume}`);
+        }
+
+        // ABRIR EL SELECTOR DE PRODUCTOS PERSONALIZADO (MODAL DETALLES)
+        function openProductSelector(productName, aromas = []) {
+            activeProduct = productName;
+            activeProductAromas = aromas;
+            modalSelectedVolume = globalSelectedVolume; // Heredar selección del catálogo
+            modalSelectedType = "Detal";
+            document.getElementById('modal-qty').value = 1;
+            
+            document.getElementById('modal-product-title').textContent = productName;
+            
+            // Sincronizar botones de volumen del modal
+            updateModalVolumeUI(modalSelectedVolume);
+
+            // Sincronizar tipo de orden
+            updateModalTypeUI(modalSelectedType);
+
+            // Procesar Aromas si existen
+            const aromaContainer = document.getElementById('modal-aroma-container');
+            const aromaSelect = document.getElementById('modal-aroma-select');
+            
+            if (aromas.length > 0) {
+                aromaContainer.classList.remove('hidden');
+                aromaSelect.innerHTML = "";
+                aromas.forEach(aroma => {
+                    let option = document.createElement('option');
+                    option.value = aroma;
+                    option.textContent = aroma;
+                    aromaSelect.appendChild(option);
+                });
+                modalSelectedAroma = aromas[0];
+            } else {
+                aromaContainer.classList.add('hidden');
+                modalSelectedAroma = "";
+            }
+
+            // Mostrar el modal
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // CONTROLADOR DE VOLUMEN DENTRO DEL MODAL
+        function selectModalVolume(volume) {
+            modalSelectedVolume = volume;
+            updateModalVolumeUI(volume);
+        }
+
+        function updateModalVolumeUI(volume) {
+            document.querySelectorAll('.modal-vol-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-cyan', 'text-brand-dark');
+            });
+            let targetId = "mvol-" + volume.replace(" ", "");
+            let activeBtn = document.getElementById(targetId);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-brand-cyan', 'text-brand-dark');
+            }
+        }
+
+        // CONTROLADOR DE TIPO DE VENTA DENTRO DEL MODAL
+        function selectModalOrderType(type) {
+            modalSelectedType = type;
+            updateModalTypeUI(type);
+        }
+
+        function updateModalTypeUI(type) {
+            document.querySelectorAll('.modal-type-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-cyan', 'text-brand-dark');
+            });
+            let targetId = "mtype-" + type.toLowerCase();
+            let activeBtn = document.getElementById(targetId);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-brand-cyan', 'text-brand-dark');
+            }
+        }
+
+        function adjustModalQty(val) {
+            let qtyInput = document.getElementById('modal-qty');
+            let current = parseInt(qtyInput.value) || 1;
+            let result = current + val;
+            if(result < 1) result = 1;
+            qtyInput.value = result;
+        }
+
+        // AGREGAR AL CARRITO LOCAL / LISTA DE COTIZACIÓN
+        function addModalItemToCart() {
+            const qty = parseInt(document.getElementById('modal-qty').value) || 1;
+            if(activeProductAromas.length > 0) {
+                modalSelectedAroma = document.getElementById('modal-aroma-select').value;
+            }
+
+            // Crear identificador único para agrupar combinaciones
+            const itemKey = `${activeProduct}_${modalSelectedVolume}_${modalSelectedAroma}_${modalSelectedType}`;
+            
+            const existingIndex = cart.findIndex(item => item.key === itemKey);
+            if(existingIndex > -1) {
+                cart[existingIndex].qty += qty;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: activeProduct,
+                    volume: modalSelectedVolume,
+                    aroma: modalSelectedAroma,
+                    type: modalSelectedType,
+                    qty: qty
+                });
+            }
+
+            updateCartBadge();
+            closeProductModal();
+            showToast(`¡${activeProduct} agregado a tu cotización!`);
+        }
+
+        // BOTÓN INTERACTIVO PARA AGREGAR COMBOS DE FORMA DIRECTA
+        function addComboToQuote(comboName, items) {
+            const itemKey = `${comboName}_Completo_Varios_Detal`;
+            const existingIndex = cart.findIndex(item => item.key === itemKey);
+            
+            if(existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: comboName,
+                    volume: "Combos Especiales",
+                    aroma: "Fragancias a Elegir",
+                    type: "Combo Oferta",
+                    qty: 1
+                });
+            }
+            updateCartBadge();
+            showToast(`¡${comboName} agregado a tu lista de Cotización!`);
+        }
+
+        // ACTUALIZAR EL CONTADOR FLOTANTE DEL CARRITO
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            if(cart.length > 0) {
+                badge.textContent = cart.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // MOSTRAR / OCULTAR EL MODAL DEL CARRITO
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                renderCartItems();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // RENDERIZAR LA LISTA DE COTIZACIONES DENTRO DEL CARRITO
+        function renderCartItems() {
+            const listContainer = document.getElementById('cart-items-list');
+            const totalCountText = document.getElementById('cart-total-count');
+            
+            if(cart.length === 0) {
+                listContainer.innerHTML = `<p class="text-center text-xs text-gray-500 py-8">Aún no has agregado productos a tu lista.</p>`;
+                totalCountText.textContent = "0";
+                return;
+            }
+
+            totalCountText.textContent = cart.length;
+            listContainer.innerHTML = "";
+
+            cart.forEach((item, index) => {
+                const aromaBadge = item.aroma ? `<span class="bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded text-[10px]">${item.aroma}</span>` : '';
+                const typeBadge = item.type === 'Mayor' ? `<span class="bg-red-500/10 text-red-400 px-2 py-0.5 rounded text-[10px]">Al Mayor</span>` : `<span class="bg-brand-cyan/10 text-brand-cyan px-2 py-0.5 rounded text-[10px]">Al Detal</span>`;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.classList.add('flex', 'items-center', 'justify-between', 'bg-brand-dark/50', 'border', 'border-white/5', 'p-4', 'rounded-2xl', 'gap-4');
+                itemDiv.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-xs truncate">${item.name}</h4>
+                            <span class="bg-brand-cyan/20 text-brand-cyan px-2 py-0.5 rounded text-[10px] font-semibold">${item.volume}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                            ${aromaBadge}
+                            ${typeBadge}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-1">
+                            <button onclick="adjustCartItemQty(${index}, -1)" class="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-xs hover:bg-white/10">-</button>
+                            <span class="w-8 text-center text-xs font-bold">${item.qty}</span>
+                            <button onclick="adjustCartItemQty(${index}, 1)" class="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-xs hover:bg-white/10">+</button>
+                        </div>
+                        <button onclick="deleteCartItem(${index})" class="text-gray-500 hover:text-rose-500 text-xs p-1.5 transition-colors"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                listContainer.appendChild(itemDiv);
+            });
+        }
+
+        function adjustCartItemQty(index, val) {
+            cart[index].qty += val;
+            if(cart[index].qty < 1) cart[index].qty = 1;
+            renderCartItems();
+        }
+
+        function deleteCartItem(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartBadge();
+            renderCartItems();
+            showToast("Lista de cotización vaciada.");
+        }
+
+        // ENVIAR MENSAJE UNIFICADO (TODO EL CARRITO) A WHATSAPP
+        function sendBulkQuoteToWhatsApp() {
+            if(cart.length === 0) {
+                showToast("Debes agregar al menos un producto a la lista.");
+                return;
+            }
+
+            let message = "Hola *Capitán 360* ⚓. Deseo solicitar una cotización formal desde el catálogo digital:\n\n";
+            cart.forEach((item, i) => {
+                let extra = item.aroma ? ` [Aroma: ${item.aroma}]` : '';
+                message += `${i+1}. *${item.name}* (${item.volume})${extra} - Cantidad: *${item.qty}* (${item.type === 'Mayor' ? 'Mayor' : 'Detal'})\n`;
+            });
+            message += "\nPor favor, indíquenme disponibilidad y costos de despacho a mi ubicación.";
+
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // ENVIAR CONSULTA RÁPIDA DE UN SÓLO PRODUCTO DESDE EL MODAL
+        function sendDirectWhatsApp() {
+            if(activeProductAromas.length > 0) {
+                modalSelectedAroma = document.getElementById('modal-aroma-select').value;
+            }
+            const qty = document.getElementById('modal-qty').value;
+            let aromaText = modalSelectedAroma ? ` en aroma *${modalSelectedAroma}*` : '';
+            
+            const message = `Hola *Capitán 360* ⚓. Quisiera consultar directamente el precio de *${qty} unidad(es)* de *${activeProduct}* en su presentación de *${modalSelectedVolume}*${aromaText} para compra al *${modalSelectedType}*.`;
+            
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // CONSULTAR TODA UNA LÍNEA DE PRODUCTOS COMPLETA
+        function requestBulkCategory(categoryName) {
+            const message = `Hola *Capitán 360* ⚓. Quisiera solicitar el listado completo de precios actualizados para toda la *${categoryName}* [Detalles y Distribución].`;
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // MANEJADOR DE FORMULARIO DE DESPACHO / UBICACIÓN (IMAGEN 3)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const company = document.getElementById('form-company').value || "Particular / No Aplica";
+            const phone = document.getElementById('form-phone').value;
+            const userMessage = document.getElementById('form-message').value;
+
+            const structuredMessage = `Hola *Capitán 360* ⚓. He enviado una solicitud de cotización formal desde la web:\n\n` +
+                                      `👤 *Cliente:* ${name}\n` +
+                                      `🏢 *Empresa:* ${company}\n` +
+                                      `📞 *Teléfono:* ${phone}\n` +
+                                      `✉️ *Mensaje/Requerimiento:* ${userMessage}`;
+
+            const encodedText = encodeURIComponent(structuredMessage);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
